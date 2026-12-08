@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Aurel Ayu Puspitasari</title>
+
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <i class="bi bi-flower1 me-1"></i> AUREL.
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <!-- Language Toggle ID / EN -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" id="btn-id" onclick="setLanguage('id')">ID</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav_about">Tentang Saya</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav_projects">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav_skills">Keahlian</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certificates" data-i18n="nav_certs">Sertifikat</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav_contact">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION: Foto Profil Kiri, Nama & Selamat Datang Kanan -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <!-- Kolom Kiri: Foto Profil -->
+        <div class="col-md-4 col-lg-3 text-center text-md-start">
+          <div class="profile-wrapper">
+            <img
+              src="pp.jpeg"
+              alt="Aurel Ayu Puspitasari"
+              class="profile-img"
+              data-caption="Aurel Ayu Puspitasari"
+              onclick="openFullImage(this)"
+              onerror="handleImgFallback(this, 'pp.jpeg')"
+            />
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Nama & Selamat Datang -->
+        <div class="col-md-8 col-lg-9 text-center text-md-start">
+          <span class="hero-badge">
+            <i class="bi bi-stars me-1"></i>
+            <span data-i18n="hero_welcome">Selamat Datang di Portofolio Saya</span>
+          </span>
+          <h1 class="hero-name fw-bold mb-2">AUREL AYU PUSPITASARI</h1>
+          <p class="lead mb-4 hero-subtitle" data-i18n="hero_subtitle">
+            Pelajar SMKN 1 Blitar (TJKT) &amp; Atlet Pencak Silat
+          </p>
+          <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+            <a href="#projects" class="btn btn-pink">
+              <i class="bi bi-folder2-open me-1"></i>
+              <span data-i18n="hero_btn_project">Lihat Proyek</span>
+            </a>
+            <a href="#contact" class="btn btn-outline-pink">
+              <i class="bi bi-envelope-heart me-1"></i>
+              <span data-i18n="hero_btn_contact">Hubungi Saya</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT ME SECTION -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <h2 class="section-title" data-i18n="about_title">Tentang Saya</h2>
+      <div class="section-divider"></div>
+
+      <div class="pink-card p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <p class="fs-5 mb-3 about-text-main" data-i18n="about_p1">
+              Halo! Saya <strong>Aurel Ayu Puspitasari</strong>, seorang pelajar di <strong>SMKN 1 Blitar</strong> jurusan <strong>Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</strong> yang memiliki ketertarikan besar pada bidang infrastruktur jaringan, pengelolaan database, dan pengembangan sistem aplikasi.
+            </p>
+            <p class="mb-0 about-text-sub" data-i18n="about_p2">
+              Di luar bidang teknologi, saya juga aktif sebagai <strong>Atlet Pencak Silat</strong>. Latihan fisik dan mental di gelanggang mengajarkan saya arti disiplin tinggi, fokus, ketangguhan, dan sportivitas yang selalu saya terapkan dalam menyelesaikan setiap proyek teknologi.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-3 rounded-4 info-highlight-box">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="skill-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                  <small class="text-muted d-block" data-i18n="about_school_label">Pendidikan</small>
+                  <strong>SMKN 1 Blitar — TJKT</strong>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="skill-icon"><i class="bi bi-trophy-fill"></i></div>
+                <div>
+                  <small class="text-muted d-block" data-i18n="about_sport_label">Olahraga</small>
+                  <strong data-i18n="about_sport_val">Atlet Pencak Silat</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION: Database & Kasir -->
+  <section id="projects" class="section-padding section-alt-bg">
+    <div class="container">
+      <h2 class="section-title" data-i18n="proj_title">Proyek Saya</h2>
+      <div class="section-divider"></div>
+
+      <div class="row g-4">
+        <!-- Proyek 1: Database -->
+        <div class="col-md-6">
+          <div class="pink-card h-100">
+            <div class="zoomable-img-box" onclick="openFullImage(this.querySelector('img'))">
+              <img
+                src="database.jpeg"
+                alt="Proyek Database"
+                data-caption="Proyek Database"
+                onerror="handleImgFallback(this, 'database.jpeg')"
+              />
+              <span class="zoom-hint"><i class="bi bi-arrows-fullscreen me-1"></i><span data-i18n="zoom_text">Klik untuk penuh</span></span>
+            </div>
+            <div class="p-4">
+              <span class="badge rounded-pill mb-2 pink-badge">Database Management</span>
+              <h4 class="fw-bold" data-i18n="proj1_name">Sistem Manajemen Database</h4>
+              <p class="mb-0 text-muted-pink" data-i18n="proj1_desc">
+                Perancangan struktur basis data relasional, pembuatan tabel, relasi antar entitas, serta pengelolaan query SQL untuk penyimpanan data yang terstruktur dan efisien.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyek 2: Kasir -->
+        <div class="col-md-6">
+          <div class="pink-card h-100">
+            <div class="zoomable-img-box" onclick="openFullImage(this.querySelector('img'))">
+              <img
+                src="kasir.jpeg"
+                alt="Proyek Aplikasi Kasir"
+                data-caption="Proyek Aplikasi Kasir"
+                onerror="handleImgFallback(this, 'kasir.jpeg')"
+              />
+              <span class="zoom-hint"><i class="bi bi-arrows-fullscreen me-1"></i><span data-i18n="zoom_text">Klik untuk penuh</span></span>
+            </div>
+            <div class="p-4">
+              <span class="badge rounded-pill mb-2 pink-badge">Point of Sale (POS)</span>
+              <h4 class="fw-bold" data-i18n="proj2_name">Aplikasi Kasir</h4>
+              <p class="mb-0 text-muted-pink" data-i18n="proj2_desc">
+                Aplikasi transaksi kasir untuk pencatatan penjualan, perhitungan total belanja otomatis, manajemen stok barang, dan laporan transaksi harian.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION: Tanpa Persentase Persen -->
+  <section id="skills" class="section-padding">
+    <div class="container">
+      <h2 class="section-title" data-i18n="skill_title">Keahlian</h2>
+      <div class="section-divider"></div>
+
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-pill">
+            <div class="skill-icon"><i class="bi bi-router-fill"></i></div>
+            <span data-i18n="sk_1">Konfigurasi Jaringan &amp; MikroTik</span>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-pill">
+            <div class="skill-icon"><i class="bi bi-database-fill-gear"></i></div>
+            <span data-i18n="sk_2">Perancangan &amp; Query Database</span>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-pill">
+            <div class="skill-icon"><i class="bi bi-hdd-network-fill"></i></div>
+            <span data-i18n="sk_3">Administrasi Server &amp; Linux</span>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-pill">
+            <div class="skill-icon"><i class="bi bi-code-slash"></i></div>
+            <span data-i18n="sk_4">Pengembangan Aplikasi Web &amp; Kasir</span>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-pill">
+            <div class="skill-icon"><i class="bi bi-tools"></i></div>
+            <span data-i18n="sk_5">Troubleshooting Hardware &amp; Jaringan</span>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-pill">
+            <div class="skill-icon"><i class="bi bi-award-fill"></i></div>
+            <span data-i18n="sk_6">Pencak Silat, Disiplin &amp; Kerja Tim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES SECTION: UTK + 7 Kejuaraan Pencak Silat -->
+  <section id="certificates" class="section-padding section-alt-bg">
+    <div class="container">
+      <h2 class="section-title" data-i18n="cert_title">Sertifikat &amp; Prestasi</h2>
+      <div class="section-divider"></div>
+
+      <!-- Sertifikat Utama: UTK -->
+      <div class="pink-card utk-highlight p-4 mb-5">
+        <div class="row align-items-center g-4">
+          <div class="col-md-5">
+            <div class="cert-img-box" onclick="openFullImage(this.querySelector('img'))">
+              <img
+                src="sertif.jpeg"
+                alt="Sertifikat UTK"
+                class="utk-img"
+                data-caption="Sertifikat UTK"
+                onerror="handleImgFallback(this, 'sertif.jpeg')"
+              />
+              <span class="zoom-hint"><i class="bi bi-arrows-fullscreen me-1"></i><span data-i18n="zoom_text">Klik untuk penuh</span></span>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <span class="badge rounded-pill mb-2 px-3 py-2 utk-badge">
+              <i class="bi bi-patch-check-fill me-1"></i> <span data-i18n="utk_badge">Sertifikasi Kompetensi</span>
+            </span>
+            <h3 class="fw-bold mb-2" data-i18n="utk_title">Sertifikat UTK</h3>
+            <p class="mb-0 text-muted-pink lh-lg" data-i18n="utk_desc">
+              Sertifikat Uji Kompetensi (UTK) sebagai bukti pencapaian standar kompetensi keahlian teknis di bidang Teknik Jaringan Komputer dan Telekomunikasi (TJKT). Klik gambar di samping untuk melihat detail sertifikat secara penuh.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Sertifikat Kejuaraan Pencak Silat -->
+      <h4 class="fw-bold mb-3 silat-heading">
+        <i class="bi bi-trophy-fill me-2"></i>
+        <span data-i18n="silat_subtitle">7 Sertifikat Kejuaraan Pencak Silat</span>
+      </h4>
+
+      <div class="row g-4" id="silat-cert-grid">
+        <!-- Sertifikat 1 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="1.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 1" data-caption="Sertifikat Kejuaraan Pencak Silat #1" onerror="handleImgFallback(this, '1.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_1">Kejuaraan Pencak Silat #1</h6>
+          </div>
+        </div>
+
+        <!-- Sertifikat 2 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="2.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 2" data-caption="Sertifikat Kejuaraan Pencak Silat #2" onerror="handleImgFallback(this, '2.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_2">Kejuaraan Pencak Silat #2</h6>
+          </div>
+        </div>
+
+        <!-- Sertifikat 3 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="3.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 3" data-caption="Sertifikat Kejuaraan Pencak Silat #3" onerror="handleImgFallback(this, '3.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_3">Kejuaraan Pencak Silat #3</h6>
+          </div>
+        </div>
+
+        <!-- Sertifikat 4 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="4.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 4" data-caption="Sertifikat Kejuaraan Pencak Silat #4" onerror="handleImgFallback(this, '4.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_4">Kejuaraan Pencak Silat #4</h6>
+          </div>
+        </div>
+
+        <!-- Sertifikat 5 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="5.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 5" data-caption="Sertifikat Kejuaraan Pencak Silat #5" onerror="handleImgFallback(this, '5.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_5">Kejuaraan Pencak Silat #5</h6>
+          </div>
+        </div>
+
+        <!-- Sertifikat 6 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="6.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 6" data-caption="Sertifikat Kejuaraan Pencak Silat #6" onerror="handleImgFallback(this, '6.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_6">Kejuaraan Pencak Silat #6</h6>
+          </div>
+        </div>
+
+        <!-- Sertifikat 7 -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="pink-card p-3 h-100">
+            <div class="cert-img-box mb-2" onclick="openFullImage(this.querySelector('img'))">
+              <img src="7.jpeg" alt="Sertifikat Kejuaraan Pencak Silat 7" data-caption="Sertifikat Kejuaraan Pencak Silat #7" onerror="handleImgFallback(this, '7.jpeg')" />
+              <span class="zoom-hint"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <h6 class="fw-bold mb-0 text-center" data-i18n="silat_7">Kejuaraan Pencak Silat #7</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <h2 class="section-title" data-i18n="contact_title">Kontak</h2>
+      <div class="section-divider"></div>
+
+      <div class="row g-4">
+        <!-- Email -->
+        <div class="col-md-6">
+          <div class="pink-card p-4 h-100 d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="skill-icon contact-icon">
+                <i class="bi bi-envelope-fill"></i>
+              </div>
+              <div>
+                <small class="text-muted d-block">Email</small>
+                <a href="mailto:aurelayu2341@gmail.com" class="fw-bold text-decoration-none contact-link">
+                  aurelayu2341@gmail.com
+                </a>
+              </div>
+            </div>
+            <a href="mailto:aurelayu2341@gmail.com" class="btn btn-pink btn-sm">
+              <i class="bi bi-send-fill me-1"></i> <span data-i18n="contact_email_btn">Kirim Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Instagram Pribadi -->
+        <div class="col-md-6">
+          <div class="pink-card p-4 h-100 d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="skill-icon contact-icon">
+                <i class="bi bi-instagram"></i>
+              </div>
+              <div>
+                <small class="text-muted d-block" data-i18n="contact_ig_label">Instagram Pribadi</small>
+                <a href="https://www.instagram.com/xzylm_?gwpx=MzIyN25mNGIzZ2R3&utm_source=qr" target="_blank" rel="noopener noreferrer" class="fw-bold text-decoration-none contact-link">
+                  @xzylm_
+                </a>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/xzylm_?gwpx=MzIyN25mNGIzZ2R3&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-pink btn-sm">
+              <i class="bi bi-box-arrow-up-right me-1"></i> <span data-i18n="contact_ig_btn">Buka Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-0 fw-medium">
+        &copy; 2026 <strong>AUREL AYU PUSPITASARI</strong>. <span data-i18n="footer_rights">Hak Cipta Dilindungi.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div class="modal fade modal-lightbox" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title text-white fw-semibold" id="lightboxCaption">Preview</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center py-4">
+          <img id="lightboxImage" src="" alt="Full Preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
